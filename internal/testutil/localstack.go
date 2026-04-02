@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"os"
 
-	dockercontainer "github.com/docker/docker/api/types/container"
 	"github.com/testcontainers/testcontainers-go"
 	"github.com/testcontainers/testcontainers-go/modules/localstack"
 )
@@ -20,9 +19,7 @@ func SetupLocalStack(ctx context.Context, version string) (*localstack.LocalStac
 		testcontainers.GenericContainerRequest{
 			ContainerRequest: testcontainers.ContainerRequest{
 				Image: "localstack/localstack:" + version,
-				HostConfigModifier: func(hostConfig *dockercontainer.HostConfig) {
-					hostConfig.AutoRemove = true
-				},
+				AutoRemove: true,
 			},
 		},
 	))
